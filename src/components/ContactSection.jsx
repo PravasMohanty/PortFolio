@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import SocialLinks from './SocialLinks';
 import ContactForm from './ContactForm';
 import emailjs from 'emailjs-com';
+import { SceneCanvas, ContactScene } from './FloatingGeometry';
 
 const ContactSection = () => {
     const [formData, setFormData] = useState({
@@ -11,6 +12,22 @@ const ContactSection = () => {
     });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitMessage, setSubmitMessage] = useState('');
+    const sectionRef = useRef(null);
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.disconnect();
+                }
+            },
+            { threshold: 0.15 }
+        );
+        if (sectionRef.current) observer.observe(sectionRef.current);
+        return () => observer.disconnect();
+    }, []);
 
     // EmailJS Configuration - Fixed environment variables
     const EMAILJS_CONFIG = {
@@ -108,21 +125,62 @@ const ContactSection = () => {
     };
 
     return (
-        <section id="contact" className="py-20 px-4">
-            <div className="max-w-4xl mx-auto">
-                <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-blue-500 to-violet-300 bg-clip-text text-transparent">
-                    Get In Touch
-                </h2>
+        <section id="contact" ref={sectionRef} className="py-24 px-4 relative overflow-hidden">
+            {/* Background ambient */}
+            <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                    background: `
+                        radial-gradient(ellipse 50% 50% at 50% 50%, rgba(99, 102, 241, 0.04) 0%, transparent 70%),
+                        radial-gradient(ellipse 40% 40% at 30% 70%, rgba(139, 92, 246, 0.03) 0%, transparent 60%)
+                    `
+                }}
+            />
+
+            {/* 3D Morphing Sphere */}
+            <SceneCanvas>
+                <ContactScene />
+            </SceneCanvas>
+
+            <div className="max-w-4xl mx-auto relative z-10">
+                <div
+                    style={{
+                        opacity: isVisible ? 1 : 0,
+                        transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+                        transition: 'all 0.7s ease',
+                    }}
+                >
+                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-center mb-4 gradient-text tracking-tight">
+                        Get In Touch
+                    </h2>
+                    <div className="w-20 h-1 mx-auto mb-16 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 animate-glow-pulse" />
+                </div>
 
                 <div className="grid md:grid-cols-2 gap-12">
-                    <ContactForm
-                        formData={formData}
-                        setFormData={setFormData}
-                        handleEmailSubmit={handleEmailSubmit}
-                        isSubmitting={isSubmitting}
-                        submitMessage={submitMessage}
-                    />
-                    <SocialLinks />
+                    <div
+                        style={{
+                            opacity: isVisible ? 1 : 0,
+                            transform: isVisible ? 'translateX(0)' : 'translateX(-30px)',
+                            transition: 'all 0.7s ease 0.2s',
+                        }}
+                    >
+                        <ContactForm
+                            formData={formData}
+                            setFormData={setFormData}
+                            handleEmailSubmit={handleEmailSubmit}
+                            isSubmitting={isSubmitting}
+                            submitMessage={submitMessage}
+                        />
+                    </div>
+                    <div
+                        style={{
+                            opacity: isVisible ? 1 : 0,
+                            transform: isVisible ? 'translateX(0)' : 'translateX(30px)',
+                            transition: 'all 0.7s ease 0.3s',
+                        }}
+                    >
+                        <SocialLinks />
+                    </div>
                 </div>
             </div>
         </section>

@@ -1,48 +1,86 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 
 const ProjectCard = ({ project }) => {
+    const cardRef = useRef(null);
+    const [tilt, setTilt] = useState({ x: 0, y: 0 });
+    const [isHovered, setIsHovered] = useState(false);
+
+    const handleMouseMove = (e) => {
+        if (!cardRef.current) return;
+        const rect = cardRef.current.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        setTilt({
+            x: (y - 0.5) * -10,
+            y: (x - 0.5) * 10,
+        });
+    };
+
+    const handleMouseLeave = () => {
+        setTilt({ x: 0, y: 0 });
+        setIsHovered(false);
+    };
+
     return (
-        <div className="group bg-gradient-to-br from-blue-900/15 to-violet-800/10 backdrop-blur-sm border border-blue-800/30 rounded-lg p-6 hover:border-violet-600/50 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-900/20">
+        <div
+            ref={cardRef}
+            onMouseMove={handleMouseMove}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={handleMouseLeave}
+            className="group relative glass-card rounded-2xl p-6 gradient-border cursor-default"
+            style={{
+                transform: `perspective(800px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) ${isHovered ? 'translateY(-8px)' : 'translateY(0)'}`,
+                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+            }}
+        >
+            {/* Hover glow halo */}
+            <div
+                className="absolute -inset-1 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-xl"
+                style={{
+                    background: 'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.15), transparent 70%)',
+                }}
+            />
 
             {/* Project Image */}
-            <div className="w-full h-48 bg-gradient-to-br from-blue-900/20 to-violet-800/15 rounded-lg mb-4 flex items-center justify-center overflow-hidden border border-blue-700/20">
+            <div className="w-full h-48 rounded-xl mb-5 overflow-hidden relative">
+                {/* Skeleton shimmer */}
+                <div className="absolute inset-0 bg-gradient-to-r from-indigo-900/20 via-indigo-800/30 to-indigo-900/20 animate-shimmer rounded-xl" />
+
                 <img
                     src={project?.image || "/api/placeholder/400/300"}
                     alt={project?.projectName || "Project"}
-                    className="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-500"
+                    className="relative w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500"
                     onError={(e) => {
                         e.target.style.display = 'none';
-                        e.target.nextElementSibling.style.display = 'flex';
                     }}
                 />
-                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-800/30 to-violet-700/20">
-                    {/* <span className="text-blue-400">Project Image</span> */}
-                </div>
             </div>
 
             {/* Project Title */}
-            <h3 className="text-xl font-semibold mb-2 text-blue-300 group-hover:text-violet-300 transition-colors duration-300">
+            <h3 className="text-xl font-semibold mb-2 text-indigo-200 group-hover:text-white transition-colors duration-300">
                 {project?.projectName || "Project Title"}
             </h3>
 
             {/* Project Description */}
-            <p className="text-blue-200/80 text-sm mb-4 leading-relaxed">
+            <p className="text-indigo-300/60 text-sm mb-5 leading-relaxed line-clamp-3">
                 {project?.description || "A brief description of this amazing project that showcases cutting-edge technology and innovative solutions."}
             </p>
 
-            {/* Footer with Technologies and Link */}
-            <div className="flex justify-between items-center">
-                <div className="flex space-x-2">
-                    {/* <span className="px-2 py-1 bg-blue-800/30 border border-blue-700/30 rounded text-xs text-blue-300">React</span>
-                    <span className="px-2 py-1 bg-violet-800/30 border border-violet-700/30 rounded text-xs text-violet-300">Node</span> */}
-                </div>
+            {/* Footer with Link */}
+            <div className="flex justify-end items-center">
                 <a
                     href={project?.hyperlink || "#"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-400 hover:text-violet-400 transition-colors duration-300 font-medium hover:underline"
+                    className="inline-flex items-center gap-2 text-sm font-medium
+                        text-indigo-400 hover:text-violet-300
+                        transition-all duration-300 group/link
+                        cursor-pointer relative z-10"
                 >
-                    View →
+                    View Project
+                    <span className="inline-block group-hover/link:translate-x-1 transition-transform duration-300">
+                        →
+                    </span>
                 </a>
             </div>
         </div>
