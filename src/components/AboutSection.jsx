@@ -43,8 +43,8 @@ const AboutSection = () => {
                 className="absolute inset-0 pointer-events-none"
                 style={{
                     background: `
-                        radial-gradient(ellipse 50% 40% at 20% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 70%),
-                        radial-gradient(ellipse 40% 30% at 80% 30%, rgba(139, 92, 246, 0.04) 0%, transparent 60%)
+                        radial-gradient(ellipse 50% 40% at 20% 50%, rgba(53, 180, 91, 0.045) 0%, transparent 70%),
+                        radial-gradient(ellipse 40% 30% at 80% 30%, rgba(31, 112, 62, 0.035) 0%, transparent 60%)
                     `
                 }}
             />
@@ -82,8 +82,7 @@ const AboutSection = () => {
                     <AnimatedText delay={0.2}>
                         <div className="relative md:order-last order-first">
                             <div className="relative group">
-                                {/* Animated gradient ring */}
-                                <div className="absolute -inset-1 bg-gradient-to-r from-indigo-600 via-violet-500 to-purple-500 rounded-2xl blur opacity-20 group-hover:opacity-35 transition-all duration-700 animate-gradient" style={{ backgroundSize: '200% 200%' }} />
+                                <div className="profile-green-glow absolute -inset-1 rounded-xl" />
 
                                 <div className="relative w-full max-w-md mx-auto glass-card rounded-2xl p-2 md:p-3">
                                     <img
@@ -94,10 +93,6 @@ const AboutSection = () => {
                                 </div>
                             </div>
 
-                            {/* Floating decorative elements */}
-                            <div className="absolute -top-4 -right-4 w-8 h-8 bg-indigo-500/25 rounded-full animate-float-slow" />
-                            <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-violet-500/15 rounded-full animate-float" />
-                            <div className="absolute top-1/2 -left-8 w-6 h-6 bg-purple-500/20 rounded-full animate-float-slow" style={{ animationDelay: '1s' }} />
                         </div>
                     </AnimatedText>
                 </div>

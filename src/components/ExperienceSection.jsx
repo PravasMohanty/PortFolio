@@ -41,7 +41,7 @@ const ExperienceCard = ({ experience, index }) => {
             <div
                 className="absolute left-0 md:left-4 top-2 bottom-0 w-px"
                 style={{
-                    background: 'linear-gradient(180deg, rgba(99, 102, 241, 0.4) 0%, rgba(139, 92, 246, 0.1) 100%)',
+                    background: 'linear-gradient(180deg, rgba(98, 229, 140, 0.4) 0%, rgba(47, 150, 76, 0.1) 100%)',
                 }}
             />
 
@@ -118,8 +118,8 @@ const ExperienceSection = () => {
                 className="absolute inset-0 pointer-events-none"
                 style={{
                     background: `
-                        radial-gradient(ellipse 50% 40% at 30% 40%, rgba(99, 102, 241, 0.04) 0%, transparent 70%),
-                        radial-gradient(ellipse 40% 30% at 70% 60%, rgba(139, 92, 246, 0.03) 0%, transparent 60%)
+                        radial-gradient(ellipse 50% 40% at 30% 40%, rgba(53, 180, 91, 0.04) 0%, transparent 70%),
+                        radial-gradient(ellipse 40% 30% at 70% 60%, rgba(31, 112, 62, 0.03) 0%, transparent 60%)
                     `
                 }}
             />

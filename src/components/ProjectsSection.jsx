@@ -32,8 +32,8 @@ const ProjectsSection = () => {
                 className="absolute inset-0 pointer-events-none"
                 style={{
                     background: `
-                        radial-gradient(ellipse 60% 40% at 50% 20%, rgba(99, 102, 241, 0.04) 0%, transparent 70%),
-                        radial-gradient(ellipse 40% 50% at 70% 80%, rgba(139, 92, 246, 0.03) 0%, transparent 60%)
+                        radial-gradient(ellipse 60% 40% at 50% 20%, rgba(53, 180, 91, 0.04) 0%, transparent 70%),
+                        radial-gradient(ellipse 40% 50% at 70% 80%, rgba(31, 112, 62, 0.03) 0%, transparent 60%)
                     `
                 }}
             />

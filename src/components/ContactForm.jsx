@@ -112,10 +112,10 @@ const ContactForm = ({
                     style={{
                         background: submitMessage.includes('successfully')
                             ? 'rgba(34, 197, 94, 0.08)'
-                            : 'rgba(99, 102, 241, 0.08)',
+                            : 'rgba(98, 229, 140, 0.08)',
                         borderColor: submitMessage.includes('successfully')
                             ? 'rgba(34, 197, 94, 0.2)'
-                            : 'rgba(99, 102, 241, 0.2)',
+                            : 'rgba(98, 229, 140, 0.2)',
                     }}
                 >
                     <p className={`text-sm text-center ${submitMessage.includes('successfully') ? 'text-green-300' : 'text-indigo-300'}`}>

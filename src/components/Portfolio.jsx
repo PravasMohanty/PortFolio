@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 
 import Navigation from './Navigation';
 import HeroSection from './HeroSection';
@@ -9,6 +9,7 @@ const AboutSection = lazy(() => import('./AboutSection'));
 const ExperienceSection = lazy(() => import('./ExperienceSection'));
 const ProjectsSection = lazy(() => import('./ProjectsSection'));
 const ContactSection = lazy(() => import('./ContactSection'));
+const SnakeGame = lazy(() => import('./SnakeGame'));
 const Footer = lazy(() => import('./Footer'));
 
 // Minimal loading placeholder that matches the dark theme
@@ -20,41 +21,10 @@ const SectionFallback = () => (
 const Portfolio = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [activeSection, setActiveSection] = useState('home');
-    const cursorGlowRef = useRef(null);
-
-    // Cursor glow follower
-    useEffect(() => {
-        const glow = cursorGlowRef.current;
-        if (!glow) return;
-
-        let rafId;
-        const handleMouseMove = (e) => {
-            cancelAnimationFrame(rafId);
-            rafId = requestAnimationFrame(() => {
-                glow.style.left = e.clientX + 'px';
-                glow.style.top = e.clientY + 'px';
-                glow.style.opacity = '1';
-            });
-        };
-
-        const handleMouseLeave = () => {
-            glow.style.opacity = '0';
-        };
-
-        window.addEventListener('mousemove', handleMouseMove);
-        document.addEventListener('mouseleave', handleMouseLeave);
-
-        return () => {
-            window.removeEventListener('mousemove', handleMouseMove);
-            document.removeEventListener('mouseleave', handleMouseLeave);
-            cancelAnimationFrame(rafId);
-        };
-    }, []);
-
     // Active section detection — handles lazy-loaded sections
     // that aren't in the DOM on initial mount
     useEffect(() => {
-        const sectionIds = ['home', 'about', 'experience', 'projects', 'contact'];
+        const sectionIds = ['home', 'about', 'experience', 'projects', 'contact', 'play'];
         const observed = new Set();
 
         const sectionObserver = new IntersectionObserver(
@@ -108,12 +78,18 @@ const Portfolio = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[var(--clr-bg)] text-[#c7d2fe] overflow-x-hidden" style={{ fontFamily: 'var(--font-primary)' }}>
-            {/* Cursor glow follower */}
-            <div ref={cursorGlowRef} className="cursor-glow hidden md:block" style={{ opacity: 0 }} />
-
-            {/* Subtle noise overlay for depth */}
-            <div className="noise-overlay" />
+        <div className="portfolio-shell min-h-screen bg-[var(--clr-bg)] text-[var(--clr-text)] overflow-x-hidden" style={{ fontFamily: 'var(--font-primary)' }}>
+            <div className="ambient-code" aria-hidden="true">
+                {Array.from({ length: 6 }, (_, column) => (
+                    <div className="ambient-code-stream" key={column} style={{ animationDelay: `${column * -6}s` }}>
+                        {Array.from({ length: 12 }, (_, line) => (
+                            <span key={line}>
+                                {['0x4f2a // route: /home', 'const signal = await connect()', '01001110 01000101 01010100', 'if (access) { return data; }', ':: packet accepted / 200 ::'][((column + line) % 5)]}
+                            </span>
+                        ))}
+                    </div>
+                ))}
+            </div>
 
             <Navigation
                 isMenuOpen={isMenuOpen}
@@ -138,6 +114,8 @@ const Portfolio = () => {
 
                 <div className="section-divider" />
                 <ContactSection />
+
+                <SnakeGame />
 
                 <Footer />
             </Suspense>

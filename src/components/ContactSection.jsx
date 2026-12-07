@@ -131,8 +131,8 @@ const ContactSection = () => {
                 className="absolute inset-0 pointer-events-none"
                 style={{
                     background: `
-                        radial-gradient(ellipse 50% 50% at 50% 50%, rgba(99, 102, 241, 0.04) 0%, transparent 70%),
-                        radial-gradient(ellipse 40% 40% at 30% 70%, rgba(139, 92, 246, 0.03) 0%, transparent 60%)
+                        radial-gradient(ellipse 50% 50% at 50% 50%, rgba(53, 180, 91, 0.04) 0%, transparent 70%),
+                        radial-gradient(ellipse 40% 40% at 30% 70%, rgba(31, 112, 62, 0.03) 0%, transparent 60%)
                     `
                 }}
             />

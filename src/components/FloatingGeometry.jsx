@@ -50,7 +50,7 @@ const WireframeIcosahedron = ({ mouse }) => {
         <mesh ref={meshRef} position={[0, 0, 0]}>
             <icosahedronGeometry args={[2.2, 1]} />
             <meshBasicMaterial
-                color="#6366f1"
+                color="#62e58c"
                 wireframe
                 transparent
                 opacity={0.18}
@@ -130,7 +130,7 @@ const HeroParticles = ({ mouse, count = 60 }) => {
                 />
             </bufferGeometry>
             <pointsMaterial
-                color="#8b5cf6"
+                color="#62e58c"
                 size={0.04}
                 transparent
                 opacity={0.5}
@@ -147,9 +147,9 @@ const HeroScene = ({ mouse }) => {
     return (
         <>
             <WireframeIcosahedron mouse={mouse} />
-            <OrbitingShape mouse={mouse} radius={3.5} speed={0.3} offset={0} size={0.35} color="#8b5cf6" />
-            <OrbitingShape mouse={mouse} radius={4} speed={0.25} offset={Math.PI} size={0.25} color="#6366f1" />
-            <OrbitingShape mouse={mouse} radius={3} speed={0.35} offset={Math.PI / 2} size={0.2} color="#a78bfa" />
+            <OrbitingShape mouse={mouse} radius={3.5} speed={0.3} offset={0} size={0.35} color="#62e58c" />
+            <OrbitingShape mouse={mouse} radius={4} speed={0.25} offset={Math.PI} size={0.25} color="#31c967" />
+            <OrbitingShape mouse={mouse} radius={3} speed={0.35} offset={Math.PI / 2} size={0.2} color="#3caa62" />
             <HeroParticles mouse={mouse} count={40} />
         </>
     );
@@ -191,7 +191,7 @@ const AboutScene = ({ mouse }) => {
                 geometry={<octahedronGeometry args={[1, 0]} />}
                 position={[2, 0, 0]}
                 rotationSpeed={{ x: 0.2, y: 0.3, z: 0.1 }}
-                color="#6366f1"
+                color="#31c967"
                 opacity={0.12}
             />
             <GeometricShape
@@ -199,7 +199,7 @@ const AboutScene = ({ mouse }) => {
                 geometry={<tetrahedronGeometry args={[0.7, 0]} />}
                 position={[-2, 1, -1]}
                 rotationSpeed={{ x: 0.15, y: 0.25, z: 0.2 }}
-                color="#8b5cf6"
+                color="#62e58c"
                 opacity={0.1}
             />
             <GeometricShape
@@ -207,7 +207,7 @@ const AboutScene = ({ mouse }) => {
                 geometry={<dodecahedronGeometry args={[0.6, 0]} />}
                 position={[1.5, -1.5, 0.5]}
                 rotationSpeed={{ x: 0.1, y: 0.2, z: 0.15 }}
-                color="#a78bfa"
+                color="#3caa62"
                 opacity={0.08}
             />
         </>
@@ -263,7 +263,7 @@ const ParticleField = ({ mouse, count = 120 }) => {
                 />
             </bufferGeometry>
             <pointsMaterial
-                color="#6366f1"
+                color="#62e58c"
                 size={0.025}
                 transparent
                 opacity={0.4}
@@ -326,7 +326,7 @@ const MorphingSphere = ({ mouse }) => {
         <mesh ref={meshRef} position={[0, 0, 0]}>
             <sphereGeometry ref={geometryRef} args={[1.8, 32, 32]} />
             <meshBasicMaterial
-                color="#8b5cf6"
+                color="#62e58c"
                 wireframe
                 transparent
                 opacity={0.1}

@@ -43,18 +43,7 @@ const HeroSection = ({ scrollToSection }) => {
             id="home"
             className="min-h-screen flex items-center justify-center relative overflow-hidden"
         >
-            {/* Base ambient gradient */}
-            <div
-                className="absolute inset-0"
-                style={{
-                    background: `
-                        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 70%),
-                        radial-gradient(ellipse 60% 50% at 30% 60%, rgba(139, 92, 246, 0.06) 0%, transparent 60%),
-                        radial-gradient(ellipse 50% 40% at 70% 30%, rgba(167, 139, 250, 0.04) 0%, transparent 50%),
-                        linear-gradient(180deg, rgba(5, 5, 16, 0) 0%, rgba(5, 5, 16, 1) 100%)
-                    `
-                }}
-            />
+            <div className="hero-backdrop absolute inset-0" />
 
             {/* 3D Interactive Scene */}
             <SceneCanvas>
@@ -66,7 +55,7 @@ const HeroSection = ({ scrollToSection }) => {
                 ref={contentRef}
                 className="relative z-10 text-center px-4 will-change-transform"
             >
-                <h1 className="text-6xl md:text-8xl lg:text-9xl font-black mb-6 animate-fade-in tracking-tight">
+                <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 animate-fade-in tracking-tight">
                     <span className="gradient-text-hero shimmer-text">
                         Pravas Mohanty
                     </span>
@@ -82,10 +71,8 @@ const HeroSection = ({ scrollToSection }) => {
                     className="btn-glow group inline-flex items-center px-8 py-3.5
                         bg-gradient-to-r from-indigo-600 to-violet-600
                         hover:from-indigo-500 hover:to-violet-500
-                        rounded-full transition-all duration-400 ease-out
-                        hover:scale-105 text-white font-medium
-                        shadow-lg shadow-indigo-500/20 hover:shadow-violet-500/30
-                        animate-glow-pulse"
+                        rounded-sm transition-all duration-300 ease-out
+                        text-white font-medium"
                 >
                     Explore My Work
                     <ChevronDown
@@ -95,8 +82,6 @@ const HeroSection = ({ scrollToSection }) => {
                 </button>
             </div>
 
-            {/* Bottom gradient fade */}
-            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[var(--clr-bg)] to-transparent z-5" />
         </section>
     );
 };

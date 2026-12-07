@@ -1,16 +1,27 @@
 {
     "skills": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "React.js",
-        "Node.js",
+        "Python",
         "C++",
         "C",
-        "TypeScript (basics)",
-        "Python",
+        "JavaScript",
+        "TypeScript (Basics)",
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "FastAPI",
+        "HTML5 & CSS3",
+        "REST API Development",
+        "Socket.IO",
+        "WebSockets",
         "MongoDB",
-        "mySQL",
-        "Java"
+        "MySQL",
+        "Redis",
+        "Docker",
+        "AWS",
+        "Git & GitHub",
+        "Linux",
+        "LangGraph",
+        "Retrieval-Augmented Generation (RAG)",
+        "AI Agent Development"
     ]
 }

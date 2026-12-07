@@ -10,7 +10,7 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen, scrollToSection, activeSection 
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const navItems = ['Home', 'About', 'Experience', 'Projects', 'Contact'];
+    const navItems = ['Home', 'About', 'Experience', 'Projects', 'Contact', 'Play'];
 
     return (
         <nav
@@ -21,7 +21,7 @@ const Navigation = ({ isMenuOpen, setIsMenuOpen, scrollToSection, activeSection 
             }`}
             style={{
                 borderBottom: scrolled
-                    ? '1px solid rgba(99, 102, 241, 0.12)'
+                    ? '1px solid rgba(98, 229, 140, 0.12)'
                     : '1px solid transparent',
             }}
         >

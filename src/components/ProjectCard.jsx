@@ -37,7 +37,7 @@ const ProjectCard = ({ project }) => {
             <div
                 className="absolute -inset-1 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-xl"
                 style={{
-                    background: 'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.15), transparent 70%)',
+                    background: 'radial-gradient(ellipse at center, rgba(53, 180, 91, 0.12), transparent 70%)',
                 }}
             />
 
